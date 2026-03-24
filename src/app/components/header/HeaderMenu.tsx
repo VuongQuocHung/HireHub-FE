@@ -165,6 +165,7 @@
 //   )
 // }
 
+// Dùng onClick thay vì hover
 "use client"; 
 import Link from "next/link";
 import { useState } from "react";
