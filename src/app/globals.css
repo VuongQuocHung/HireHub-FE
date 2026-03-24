@@ -48,3 +48,8 @@
   }
 }
 /* End Container */
+
+input, select, textarea, button {
+  outline: none;
+}
+
