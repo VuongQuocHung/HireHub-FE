@@ -6,7 +6,7 @@ import { useState } from "react";
 
 export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
-  console.log(showMenu);
+  // console.log(showMenu);
   return (
     <>
       <header className="bg-[#000071] py-[15px]">
