@@ -2,8 +2,11 @@
 import Link from "next/link"
 import { FaAngleDown, FaAngleRight, FaBars } from "react-icons/fa6";
 import { HeaderMenu } from "./HeaderMenu";
+import { useState } from "react";
 
 export const Header = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  console.log(showMenu);
   return (
     <>
       <header className="bg-[#000071] py-[15px]">
@@ -15,7 +18,7 @@ export const Header = () => {
             </Link>
 
             {/* Menu */}
-            <HeaderMenu />
+            <HeaderMenu show_menu={showMenu}/>
             {/* End Menu */}
 
             {/* Account */}
@@ -27,9 +30,17 @@ export const Header = () => {
             {/* End Account */}
 
             {/* Button Menu của dàn mobile */}
-            <button className="">
-              <FaBars className="text-white text-[22px] lg:hidden ml-[22px] cursor-pointer"/>
+            <button className="text-white text-[22px] lg:hidden ml-[22px] cursor-pointer" onClick={() => setShowMenu(true)}>
+              <FaBars />
             </button>
+            {/* Overlay */}
+            {showMenu && (
+              <div 
+                className="fixed top-0 left-0 w-full h-full bg-[#00000092] cursor-pointer"
+                onClick={() => setShowMenu(false)}
+              ></div>
+            )}
+
           </div>
         </div>
       </header>
