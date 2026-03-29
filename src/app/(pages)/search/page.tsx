@@ -21,12 +21,12 @@ export default function Page(){
               boxShadow: "0px 4px 20px 0px #0000000F"
             }}
           >
-            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] flex gap-[12px] flex-wrap">
+            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
               <option value="">Cấp bậc</option>
               <option value="">Intern</option>
               <option value="">Fresher</option>
             </select>
-            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] flex gap-[12px] flex-wrap">
+            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
               <option value="">Hình thức làm việc</option>
               <option value="">Online</option>
               <option value="">Offine</option>
@@ -34,7 +34,7 @@ export default function Page(){
           </div>
 
           {/* List */}
-          <div className="grid grid-cols-3 gap-x-[20px] gap-y-[20px] ">
+          <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-x-[20px] gap-y-[20px] ">
             {/* Item */}
             <div 
               className="border border-[#DEDEDE] rounded-[8px] relative"
@@ -69,13 +69,13 @@ export default function Page(){
                 </h3>
                 <div className="font-[400] text-[14px] text-[#121212] mb-[12px]">LG CNS Việt Nam</div>
                 <div className="font-[600] text-[16px] text-[#0088FF] mb-[6px]">1.000$ - 1.500$</div>
-                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212]">
+                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212] mb-[6px]">
                   <FaUserTie className="text-[16px]"/>Fresher
                 </div>
-                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212]">
+                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212] mb-[6px]">
                   <FaBriefcase className="text-[16px]" />Tại văn phòng
                 </div>
-                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212]">
+                <div className="flex justify-center items-center gap-x-[8px] font-[400] text-[18px] text-[#121212] mb-[6px]">
                   <FaLocationDot className="text-[16px]" /> Ha Noi
                 </div>
 
@@ -95,7 +95,7 @@ export default function Page(){
             </div>
           </div>
 
-          <div className="mt-[30px]">
+          <div className="mt-[30px] mb-[60px]">
             <select className="border border-[#DEDEDE] rounded-[8px] py-[12px] px-[18px] font-[400] text-[16px] text-[#414042]">
               <option value="">Trang 1</option>
               <option value="">Trang 2</option>
