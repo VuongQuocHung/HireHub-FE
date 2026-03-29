@@ -13,23 +13,23 @@ export default function JobDetailPage(){
       <div className="pt-[30px] pb-[60px]">
         <div className="container">
           {/* Wrap */}
-          <div className="grid grid-cols-[770fr_395fr] gap-x-[20px]">
+          <div className="grid lg:grid-cols-[770fr_395fr] grid-cols-1 gap-[20px]">
             {/* Khối bên trái */}
             <div className="">
               {/* Thông tin công việc */}
               <div className="border border-[#DEDEDE] rounded-[8px] p-[20px]">
-                <h3 className="font-[700] text-[28px] text-[#121212] line-clamp-2 mb-[10px]">
+                <h3 className="font-[700] sm:text-[28px] text-[24px] text-[#121212] line-clamp-2 mb-[10px]">
                   <Link href="#">
                     Frontend Engineer (ReactJS)
                   </Link>
                 </h3>
                 <div className="font-[400] text-[16px] text-[#121212] mb-[10px]">LG CNS Việt Nam</div>
-                <div className="font-[700] text-[20px] text-[#0088FF] mb-[20px]">1.000$ - 1.500$</div>
+                <div className="font-[700] text-[20px] text-[#0088FF] sm:mb-[20px] mb-[10px]">1.000$ - 1.500$</div>
                 <Link href='#'  className="bg-[#0088FF] rounded-[4px] text-white font-[700] text-[16px] flex items-center justify-center h-[48px] mb-[20px]">
                   Ứng tuyển
                 </Link>
 
-                <div className="grid grid-cols-3 gap-x-[16px]">
+                <div className="grid grid-cols-3 sm:gap-x-[16px] gap-x-[8px] mb-[20px]">
                   <img src="/assets/images/demo-banner-1.jpg" alt="#" className="aspect-[232/145] object-cover rounded-[4px]"/>
                   <img src="/assets/images/demo-banner-1.jpg" alt="#" className="aspect-[232/145] object-cover rounded-[4px]"/>
                   <img src="/assets/images/demo-banner-1.jpg" alt="#" className="aspect-[232/145] object-cover rounded-[4px]"/>
@@ -68,6 +68,7 @@ export default function JobDetailPage(){
               {/* Form ứng tuyển */}
               <div className="mt-[20px] border border-[#DEDEDE] rounded-[8px] p-[20px]">
                 <h2 className="font-[700] text-[20px] text-[#000000] mb-[20px]">Ứng tuyển ngay</h2>
+                {/* Form */}
                 <form action="">
                   <div className="mb-[15px]">
                     <label htmlFor="fullName" className=" block font-[500] text-[14px] text-black mb-[5px]">
