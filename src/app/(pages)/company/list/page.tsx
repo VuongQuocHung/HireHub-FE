@@ -15,7 +15,7 @@ export default function CompanyListPage(){
         <div className="container">
           <h2 className="font-[700] text-[28px] text-center text-[#121212] mb-[30px]">Danh sách công ty</h2>
           {/* List */}
-          <div className="grid grid-cols-3 gap-[20px] text-center mb-[30px]">
+          <div className="grid lg:rid-cols-3 grid-cols-2 sm:gap-[20px] gap-[10px] text-center mb-[30px]">
               {/* Item */}
               <CompanyCardItem />
               {/* End Item */}
