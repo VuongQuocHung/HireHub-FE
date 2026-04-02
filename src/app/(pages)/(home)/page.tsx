@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaUserTie } from "react-icons/fa6";
 import { IoSearch } from "react-icons/io5";
 import { Section1 } from "@/app/components/section/Section1";
+import { Pagination } from "@/app/components/pagination/Pagination";
 
 export default function Home() {
   return (
@@ -277,9 +278,11 @@ export default function Home() {
             </div>
 
           </div>
+          <Pagination />
         </div>
       </div>
       {/* End Section 2 */}
+
     </>
   );
 }
