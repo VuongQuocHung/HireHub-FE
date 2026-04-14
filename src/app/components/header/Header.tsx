@@ -1,12 +1,11 @@
 "use client"
 import Link from "next/link"
-import { FaAngleDown, FaAngleRight, FaBars } from "react-icons/fa6";
+import { FaBars } from "react-icons/fa6";
 import { HeaderMenu } from "./HeaderMenu";
 import { useState } from "react";
-
+import { HeaderAccount } from "./HeaderAccount";
 export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
-  // console.log(showMenu);
   return (
     <>
       <header className="bg-[#000071] py-[15px]">
@@ -22,11 +21,7 @@ export const Header = () => {
             {/* End Menu */}
 
             {/* Account */}
-            <div className="text-white font-[600] sm:text-[16px] text-[12px] inline-flex gap-[5px]">
-              <Link href='#' className="">Đăng nhập</Link>
-              <span className="">/</span>
-              <Link href='#' className="">Đăng ký</Link>
-            </div>
+            <HeaderAccount />
             {/* End Account */}
 
             {/* Button Menu của dàn mobile */}
