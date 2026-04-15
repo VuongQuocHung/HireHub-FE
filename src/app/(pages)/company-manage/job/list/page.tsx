@@ -2,6 +2,7 @@ import { Pagination } from "@/app/components/pagination/Pagination"
 import { Metadata } from "next"
 import Link from "next/link"
 import { CompanyManageJobCardItem } from "@/app/components/card/CompanyManageJobCardItem"
+import { mockJobs } from "@/app/data/mockData"
 
 export const metadata: Metadata = {
   title: "Quản lý công việc",
@@ -24,12 +25,18 @@ export default function CompanyManageJobListPage() {
 
           {/* Item */}
           <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
-            <CompanyManageJobCardItem />
-            <CompanyManageJobCardItem />
-            <CompanyManageJobCardItem />
-            <CompanyManageJobCardItem />
-            <CompanyManageJobCardItem />
-            <CompanyManageJobCardItem />
+            {mockJobs.map((job) => (
+              <CompanyManageJobCardItem
+                key={job.id}
+                id={job.id}
+                title={job.title}
+                salary={job.salary}
+                level={job.level}
+                workingForm={job.workingForm}
+                tags={job.tags}
+                image={job.image}
+              />
+            ))}
           </div>
 
           <Pagination />
