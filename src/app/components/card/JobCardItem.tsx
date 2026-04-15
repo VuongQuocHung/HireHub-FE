@@ -22,7 +22,7 @@ export const JobCardItem = () => {
               boxShadow: "0px 4px 24px 0px #0000001F"
             }}
           >
-            <Link href="#">
+            <Link href="/job/detail/1">
               <img 
                 src="/assets/images/demo-cong-ty-1.png" 
                 alt="" 
@@ -31,7 +31,7 @@ export const JobCardItem = () => {
             </Link>
           </div>
           <h3 className="font-[700] text-[18px] text-[#121212] line-clamp-2 mb-[6px]">
-            <Link href="#">
+            <Link href="/job/detail/1">
               Frontend Engineer (ReactJS)
             </Link>
           </h3>

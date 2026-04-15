@@ -38,7 +38,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -47,7 +47,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>
@@ -81,7 +81,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -90,7 +90,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>
@@ -124,7 +124,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -133,7 +133,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>
@@ -167,7 +167,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -176,7 +176,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>
@@ -210,7 +210,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -219,7 +219,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>
@@ -253,7 +253,7 @@ export default function Home() {
                     boxShadow: "0px 4px 24px 0px #0000001F"
                   }}
                 >
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     <img 
                       src="/assets/images/demo-cong-ty-1.png" 
                       alt="" 
@@ -262,7 +262,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <h3 className="font-[700] sm:text-[18px] text-[14px] text-[#121212] line-clamp-2">
-                  <Link href="#">
+                  <Link href="/company/detail/1">
                     LG Electronics Development Vietnam (LGEDV)
                   </Link>
                 </h3>

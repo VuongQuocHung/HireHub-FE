@@ -19,13 +19,13 @@ export default function JobDetailPage(){
               {/* Thông tin công việc */}
               <div className="border border-[#DEDEDE] rounded-[8px] p-[20px]">
                 <h3 className="font-[700] sm:text-[28px] text-[24px] text-[#121212] line-clamp-2 mb-[10px]">
-                  <Link href="#">
+                  <Link href="/job/detail/1">
                     Frontend Engineer (ReactJS)
                   </Link>
                 </h3>
                 <div className="font-[400] text-[16px] text-[#121212] mb-[10px]">LG CNS Việt Nam</div>
                 <div className="font-[700] text-[20px] text-[#0088FF] sm:mb-[20px] mb-[10px]">1.000$ - 1.500$</div>
-                <Link href='#'  className="bg-[#0088FF] rounded-[4px] text-white font-[700] text-[16px] flex items-center justify-center h-[48px] mb-[20px]">
+                <Link href='/user/login'  className="bg-[#0088FF] rounded-[4px] text-white font-[700] text-[16px] flex items-center justify-center h-[48px] mb-[20px]">
                   Ứng tuyển
                 </Link>
 
@@ -113,7 +113,7 @@ export default function JobDetailPage(){
                   </div>
                   <div className="flex-1">
                     <div className="font-[700] text-[18px] text-[#121212] mb-[10px]">LG CNS Việt Nam</div>
-                    <Link href='#' className="flex items-center gap-[10px] font-[400] text-[16px] text-[#0088FF]">
+                    <Link href='/company/detail/1' className="flex items-center gap-[10px] font-[400] text-[16px] text-[#0088FF]">
                       Xem công ty
                       <FaArrowRightLong className="" />
                     </Link>

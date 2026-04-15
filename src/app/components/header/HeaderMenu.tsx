@@ -7,67 +7,67 @@ export const HeaderMenu = (props: {
   const menuList = [
     {
       name: "Việc làm IT",
-      link: "#",
+      link: "/search",
       childrens: [
         {
           name: "Việc làm IT theo kỹ năng",
-          link: "#",
+          link: "/search",
           childrens: [
             {
               name: "Reactjs",
-              link: "#",
+              link: "/search?skill=reactjs",
               childrens: []
             },
             {
               name: "Nodejs",
-              link: "#",
+              link: "/search?skill=nodejs",
               childrens: []
             },
             {
               name: "Javascrpit",
-              link: "#",
+              link: "/search?skill=javascript",
               childrens: []
             },
             {
               name: "HTML",
-              link: "#",
+              link: "/search?skill=html",
               childrens: []
             },
             {
               name: "CSS",
-              link: "#",
+              link: "/search?skill=css",
               childrens: []
             },
           ]
         },
         {
           name: "Việc làm IT theo công ty",
-          link: "#",
+          link: "/company/list",
           childrens: [
             {
               name: "Viettel",
-              link: "#",
+              link: "/company/list?name=Viettel",
               childrens: []
             },
             {
               name: "VNPT",
-              link: "#",
+              link: "/company/list?name=VNPT",
               childrens: []
             },
           ]
         },
         {
           name: "Việc làm IT theo thành phố",
-          link: "#",
+          link: "/search",
           childrens: [
             {
               name: "Hanoi",
-              link: "#",
+              link: "/search?city=Hanoi",
               childrens: []
             },
             {
               name: "Ho Chi Minh",
-              link: "#",
+              link: "/search?city=Ho%20Chi%20Minh",
               childrens: []
             },
           ]
@@ -76,37 +76,37 @@ export const HeaderMenu = (props: {
     },
     {
       name: "Top Công Ty IT",
-      link: "#",
+      link: "/company/list",
       childrens: [
         {
           name: "FPT Software",
-          link: "#",
+          link: "/company/list?name=FPT%20Software",
           childrens: []
         },
         {
           name: "Techcombank",
-          link: "#",
+          link: "/company/list?name=Techcombank",
           childrens: []
         },
         {
           name: "MB Bank",
-          link: "#",
+          link: "/company/list?name=MB%20Bank",
           childrens: []
         },
       ]
     },
     {
       name: "Nhà Tuyển Dụng",
-      link: "#",
+      link: "/company/login",
       childrens: [
         {
           name: "Đăng nhập",
-          link: "#",
+          link: "/company/login",
           childrens: []
         },
         {
           name: "Đăng ký",
-          link: "#",
+          link: "/company/register",
           childrens: []
         },
       ]

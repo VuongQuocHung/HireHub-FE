@@ -17,7 +17,7 @@ export default function CompanyManageCVDetailPage() {
               <h2 className="sm:w-auto w-[100%] font-[700] text-[20px] text-black">
                 Thông tin CV
               </h2>
-              <Link href="#" className="font-[400] text-[14px] text-[#0088FF] underline">
+              <Link href="/company-manage/cv/list" className="font-[400] text-[14px] text-[#0088FF] underline">
                 Quay lại danh sách
               </Link>
             </div>
@@ -86,7 +86,7 @@ export default function CompanyManageCVDetailPage() {
                 HTML5, CSS3, Javascript, ReactJS
               </span>
             </div>
-            <Link href="#" className="font-[400] text-[14px] text-[#0088FF] underline">
+            <Link href="/job/detail/1" className="font-[400] text-[14px] text-[#0088FF] underline">
               Xem chi tiết công việc
             </Link>
           </div>

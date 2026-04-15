@@ -16,27 +16,27 @@ export const HeaderAccount = () => {
         </Link> */}
 
         {/* Đã đăng nhập */}
-        <Link href="#" className="">
+        <Link href="/company-manage/profile" className="">
           LG Elect...
         </Link>
         <ul className="bg-[#000065] absolute top-full right-0 w-[200px] hidden group-hover/sub-1:block">
           <li className="hover:bg-[#000096] px-[16px] py-[12px] flex flex-wrap items-center justify-between group/sub-2">
-            <Link href="#" className="font-[600] text-[16px] text-white">
+            <Link href="/company-manage/profile" className="font-[600] text-[16px] text-white">
               Thông tin công ty
             </Link>
           </li>
           <li className="hover:bg-[#000096] px-[16px] py-[12px] flex flex-wrap items-center justify-between group/sub-2">
-            <Link href="#" className="font-[600] text-[16px] text-white">
+            <Link href="/company-manage/job/list" className="font-[600] text-[16px] text-white">
               Quản lý công việc
             </Link>
           </li>
           <li className="hover:bg-[#000096] px-[16px] py-[12px] flex flex-wrap items-center justify-between group/sub-2">
-            <Link href="#" className="font-[600] text-[16px] text-white">
+            <Link href="/company-manage/cv/list" className="font-[600] text-[16px] text-white">
               Quản lý CV
             </Link>
           </li>
           <li className="hover:bg-[#000096] px-[16px] py-[12px] flex flex-wrap items-center justify-between group/sub-2">
-            <Link href="#" className="font-[600] text-[16px] text-white">
+            <Link href="/" className="font-[600] text-[16px] text-white">
               Đăng xuất
             </Link>
           </li>
