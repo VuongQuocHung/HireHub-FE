@@ -5,18 +5,18 @@ export const HeaderAccount = () => {
     <>
       <div className="font-[600] sm:text-[16px] text-[12px] text-white inline-flex gap-x-[5px] relative group/sub-1">
         {/* Chưa đăng nhập */}
-        {/* <Link href="#" className="">
+        <Link href="/user/login" className="">
           Đăng Nhập
         </Link>
         <span className="">
           /
         </span>
-        <Link href="#" className="">
+        <Link href="/user/register" className="">
           Đăng Ký
-        </Link> */}
+        </Link>
 
         {/* Đã đăng nhập */}
-        <Link href="/company-manage/profile" className="">
+        {/* <Link href="/company-manage/profile" className="">
           LG Elect...
         </Link>
         <ul className="bg-[#000065] absolute top-full right-0 w-[200px] hidden group-hover/sub-1:block">
@@ -40,7 +40,7 @@ export const HeaderAccount = () => {
               Đăng xuất
             </Link>
           </li>
-        </ul>
+        </ul> */}
       </div>
     </>
   )
