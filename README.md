@@ -1,6 +1,5 @@
 Link figma projec 3: https://www.figma.com/design/8hXOuTCjrRS7ijXvihAEV2/Project-3?node-id=0-1&p=f&t=K334OC13jIByjCnc-0
 
-Link demo : http://192.168.217.1:3000/
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
