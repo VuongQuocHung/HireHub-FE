@@ -1,10 +1,16 @@
+
 "use client";
-import JustValidate from 'just-validate';
-import { use, useEffect } from 'react';
+import JustValidate from "just-validate";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { Toaster, toast } from 'sonner';
 
 export const FormRegister = () => {
+  const router = useRouter();
+
   useEffect(() => {
-    const validation = new JustValidate('#register-form');
+    const validation = new JustValidate('#registerForm');
+
     validation
       .addField('#fullName', [
         {
@@ -67,39 +73,43 @@ export const FormRegister = () => {
           fullName: fullName,
           email: email,
           password: password
-        }
+        };
+
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/register`, {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify(dataFinal)
+          body: JSON.stringify(dataFinal),
         })
-          .then(res => res.json())// chuyển dữ liệu từ json sang js 
+          .then(res => res.json())
           .then(data => {
+            console.log(data);
+
             if(data.code == "error") {
-              console.log(data.message);
+              toast.error(data.message);
             }
 
             if(data.code == "success") {
-              console.log(data.message);
-              // Chuyển sang trang đăng nhập
+              toast.success(data.message);
+              router.push("/user/login");
             }
           })
-      });    
+      })
+    ;
   }, []);
 
-  
   return (
     <>
-      <form action="" id = "register-form"className="grid grid-cols-1 gap-y-[15px]">
+      <Toaster position="top-right" expand={true} richColors closeButton />
+      <form action="" id="registerForm" className="grid grid-cols-1 gap-y-[15px]">
         <div className="">
           <label htmlFor="fullName" className="block font-[500] text-[14px] text-black mb-[5px]">
             Họ tên *
           </label>
           <input 
             type="text" 
-            name="" 
+            name="fullName" 
             id="fullName" 
             className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
           />
@@ -110,7 +120,7 @@ export const FormRegister = () => {
           </label>
           <input 
             type="email" 
-            name="" 
+            name="email" 
             id="email" 
             className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
           />
@@ -121,7 +131,7 @@ export const FormRegister = () => {
           </label>
           <input 
             type="password" 
-            name="" 
+            name="password" 
             id="password" 
             className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
           />
@@ -133,5 +143,5 @@ export const FormRegister = () => {
         </div>
       </form>
     </>
-  )
+  );
 }

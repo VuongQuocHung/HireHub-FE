@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "./components/header/Header";
 import { Footer } from "./components/footer/Footer";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Project 3",
@@ -19,6 +20,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <Toaster position="top-right" expand={true} richColors closeButton />
       </body>
     </html>
   );
