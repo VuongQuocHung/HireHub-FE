@@ -69,7 +69,7 @@ export const FormRegister = () => {
         const email = event.target.email.value;
         const password = event.target.password.value;
 
-        const dataFinal = {
+        const dataRegister = {
           fullName: fullName,
           email: email,
           password: password
@@ -80,7 +80,7 @@ export const FormRegister = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(dataFinal),
+          body: JSON.stringify(dataRegister),
         })
           .then(res => res.json())
           .then(data => {
