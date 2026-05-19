@@ -67,18 +67,17 @@ export const FormLogin = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(dataLogin),
+          credentials: "include", // Giữ được cookie
         })
           .then(res => res.json())
           .then(data => {
-            console.log(data);
-
             if(data.code == "error") {
               toast.error(data.message);
             }
 
             if(data.code == "success") {
               toast.success(data.message);
-              router.push("/user/login");
+              router.push("/ ");
             }
           })
       })
