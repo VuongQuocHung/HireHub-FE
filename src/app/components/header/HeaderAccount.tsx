@@ -1,10 +1,21 @@
 import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link"
+import { useRouter } from "next/navigation";
 
 export const HeaderAccount = () => {
   const { isLogin, infoUser } = useAuth();
-  console.log("isLogin: ", isLogin);
-  console.log("infoUser: ", infoUser);
+  const router = useRouter();
+  const handleLogout = () => {{
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/logout`, {
+      credentials: "include", // Gửi cookie cùng với yêu cầu
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if(data.code == 'success'){
+          router.push("/user/login");
+        }
+      })
+  }}
   return (
     <>
       <div className="font-[600] sm:text-[16px] text-[12px] text-white inline-flex gap-x-[5px] relative group/sub-1">
@@ -56,9 +67,9 @@ export const HeaderAccount = () => {
                     </Link>
                   </li>
                   <li className="hover:bg-[#000096] px-[16px] py-[12px] flex flex-wrap items-center justify-between group/sub-2">
-                    <Link href="#" className="font-[600] text-[16px] text-white">
+                    <button onClick={() => handleLogout()} className="font-[600] text-[16px] text-white">
                       Đăng xuất
-                    </Link>
+                    </button>
                   </li>
                 </ul>
               </>
