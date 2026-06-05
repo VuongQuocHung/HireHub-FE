@@ -1,9 +1,11 @@
+import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link"
 import { FaAngleDown, FaAngleRight, FaBars } from "react-icons/fa6";
 export const HeaderMenu = (props: {
   show_menu: boolean
 }) => {
   const { show_menu } = props;
+  const { isLogin } = useAuth();
   const menuList = [
     {
       name: "Việc làm IT",
@@ -98,6 +100,7 @@ export const HeaderMenu = (props: {
     {
       name: "Nhà Tuyển Dụng",
       link: "/company/login",
+      isLogin: false,
       childrens: [
         {
           name: "Đăng nhập",
@@ -120,7 +123,13 @@ export const HeaderMenu = (props: {
         <ul className="flex gap-x-[30px] lg:flex-row flex-col lg:p-0 p-[10px]">
           {menuList.map((menu1, index1) => (
             // Thẻ li cấp 1
-            <li key={index1} className="relative flex flex-wrap lg:justify-start justify-between items-center gap-x-[8px] group/sub-1 lg:p-0 p-[10px]">
+            <li 
+              key={index1} 
+              className={
+                "lg:w-auto w-full lg:justify-start justify-between p-[10px]  items-center gap-x-[8px] relative group/sub-1 flex-wrap " +
+                (menu1.isLogin === undefined || menu1.isLogin === isLogin ? "inline-flex" : "hidden")
+              }
+            >
               <Link href={menu1.link} className="font-[600] text-[16px] text-white">
                {menu1.name}
               </Link>

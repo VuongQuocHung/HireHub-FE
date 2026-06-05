@@ -8,7 +8,7 @@ export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
   return (
     <>
-      <header className="bg-[#000071] py-[15px]">
+      <header className="bg-[#000071] py-[15px] relative z-[999]">
         <div className="container">
           <div className="flex items-center justify-between">
             {/* Logo */}
