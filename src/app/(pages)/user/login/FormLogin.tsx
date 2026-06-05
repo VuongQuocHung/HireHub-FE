@@ -61,7 +61,7 @@ export const FormLogin = () => {
           password: password
         };
 
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/login`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -93,7 +93,7 @@ export const FormLogin = () => {
           </label>
           <input 
             type="email" 
-            name="" 
+            name="email" 
             id="email" 
             className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
           />
@@ -104,7 +104,7 @@ export const FormLogin = () => {
           </label>
           <input 
             type="password" 
-            name="" 
+            name="password" 
             id="password" 
             className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
           />
