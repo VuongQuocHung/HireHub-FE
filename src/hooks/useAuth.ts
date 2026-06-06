@@ -1,4 +1,3 @@
-import { info } from "console";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
