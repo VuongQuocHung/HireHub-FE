@@ -4,6 +4,8 @@ import JustValidate from "just-validate";
 import { useEffect, useEffectEvent, useState } from "react";
 import { Toaster, toast } from 'sonner';
 import { FilePond, registerPlugin } from 'react-filepond';
+import { useRef } from "react";
+import { EditorMCE } from "@/app/components/editor/EditorMCE";
 import 'filepond/dist/filepond.min.css';
 
 import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
@@ -19,13 +21,13 @@ export const FormProfile = () => {
   const { infoCompany } = useAuth();
   const [isValid, setIsValid] = useState<boolean>(false); // kiểm tra 2 trường kia đã hợp lệ chưa
   const [cityList, setCityList] = useState<any[]>([]);
-
+  const editorRef = useRef(null);
   useEffect(() => {
     if (infoCompany) {
-      if (infoCompany.avatar) {
+      if (infoCompany.logo) {
         setLogos([
           {
-            source: infoCompany.avatar
+            source: infoCompany.logo
           }
         ]);
       }
@@ -92,7 +94,10 @@ export const FormProfile = () => {
     const workOvertime = event.target.workOvertime.value;
     const email = event.target.email.value;
     const phone = event.target.phone.value;
-    const description = event.target.description.value;
+    let description = "";
+    if (editorRef.current) {
+      description = (editorRef.current as any).getContent();
+    }
 
     const formData = new FormData();
     formData.append('companyName', companyName);
@@ -262,12 +267,16 @@ export const FormProfile = () => {
                 <label htmlFor="description" className="block font-[500] text-[14px] text-black mb-[5px]">
                   Mô tả chi tiết
                 </label>
-                <textarea
+                {/* <textarea
                   name="description"
                   id="description"
                   className="w-[100%] h-[350px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-[20px] font-[500] text-[14px] text-black"
                   defaultValue={infoCompany.description}
-                ></textarea>
+                ></textarea> */}
+                <EditorMCE
+                  editorRef={editorRef}
+                  value={infoCompany.description}
+                />
               </div>
               <div className="sm:col-span-2">
                 <button className="bg-[#0088FF] rounded-[4px] h-[48px] px-[20px] font-[700] text-[16px] text-white">
