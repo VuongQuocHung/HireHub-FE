@@ -9,6 +9,7 @@ import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
 import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
 registerPlugin(FilePondPluginImagePreview);
 import { Toaster, toast } from 'sonner';
+import { positionList, workingFormList } from "@/config/variable";
 
 export const FormCreate = () => {
   const editorRef = useRef(null);
