@@ -25,7 +25,6 @@ export default function CompanyManageJobListPage() {
 
           <JobList />
 
-          <Pagination />
         </div>
       </div>
     </>

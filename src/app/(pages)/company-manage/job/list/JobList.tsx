@@ -7,15 +7,24 @@ import { positionList, workingFormList } from "@/config/variable"
 
 export const JobList = () => {
   const [jobList, setJobList] = useState<any[]>([]);
-
+  const [pages, setPage] = useState(1);
+  const [totalPage, setTotalPage] = useState(1);
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list?page=${pages}`, {
       method: 'GET',
       credentials: 'include'
     })
       .then(res => res.json())
-      .then(data => setJobList(data.jobs))
-  }, [])
+      .then(data => {
+        setJobList(data.jobs);
+        setTotalPage(totalPage);
+      })
+  }, [pages])
+
+  const handlePagination = (event: any) => {
+    const value = event.target.value;
+    setPage(parseInt(value));
+  }
   return (
     <>
       <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
@@ -48,7 +57,7 @@ export const JobList = () => {
                   className="w-[100%] h-[100%] object-contain"
                 />
               </div>
-              <h3 className="mt-[20px] mx-[16px] font-[700] text-[18px] text-[#121212] text-center flex-1 whitespace-normal line-clamp-2">
+              <h3 className="mt-[20px] mx-[16px] font-[700] text-[18px] text-[#121212] text-center whitespace-normal line-clamp-2">
                 {item.title}
               </h3>
               <div className="mt-[6px] text-center font-[400] text-[14px] text-[#121212]">
@@ -84,6 +93,18 @@ export const JobList = () => {
             </div>
           )
         })}
+      </div>
+
+      <div className="mt-[30px]">
+        <select 
+          className="border border-[#DEDEDE] rounded-[8px] py-[12px] px-[18px] font-[400] text-[16px] text-[#414042]"
+          onChange={handlePagination}
+        >
+          {Array(totalPage).fill("").map((_, index) => (
+            <option key={index} value={index+ 1}>Trang {index + 1}</option>
+          ))}
+        </select>
+
       </div>
     </>
   )
