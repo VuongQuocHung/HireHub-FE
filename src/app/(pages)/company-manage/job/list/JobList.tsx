@@ -4,11 +4,13 @@ import Link from "next/link"
 import { useEffect, useState } from "react";
 import { FaBriefcase, FaLocationDot, FaUserTie } from "react-icons/fa6"
 import { positionList, workingFormList } from "@/config/variable"
+import { toast, Toaster } from "sonner";
 
 export const JobList = () => {
   const [jobList, setJobList] = useState<any[]>([]);
   const [pages, setPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
+  const [count, setCount] = useState(0);
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list?page=${pages}`, {
       method: 'GET',
@@ -19,14 +21,38 @@ export const JobList = () => {
         setJobList(data.jobs);
         setTotalPage(totalPage);
       })
-  }, [pages])
+  }, [pages, count])
 
   const handlePagination = (event: any) => {
     const value = event.target.value;
     setPage(parseInt(value));
   }
+
+  const handleDeleteJob = (id: string) => {
+    console.log(id);
+    const isConfirm = confirm("Bạn có chắn chắn muốn xóa công việc này không");
+    
+    if(!isConfirm) return;
+
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/delete/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
+      .then(res => res.json())
+      .then(data => {
+        if(data.code === "error") {
+          toast.error(data.message);
+        }
+
+        if(data.code === "success") {
+          toast.success(data.message);
+          setCount(count + 1);
+        }
+      })
+  }
   return (
     <>
+      <Toaster position="top-right" expand={true} richColors closeButton />
       <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
 
         {jobList.map((item) => {
@@ -86,9 +112,12 @@ export const JobList = () => {
                 <Link href={`/company-manage/job/edit/${item.id}`} className="bg-[#FFB200] rounded-[4px] font-[400] text-[14px] text-black inline-block py-[8px] px-[20px]">
                   Sửa
                 </Link>
-                <Link href="#" className="bg-[#FF0000] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]">
+                <button 
+                  className="bg-[#FF0000] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]"
+                  onClick={() => handleDeleteJob(item.id)}
+                >
                   Xóa
-                </Link>
+                </button>
               </div>
             </div>
           )
