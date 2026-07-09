@@ -1,25 +1,50 @@
+
+"use client"
 import Link from "next/link"
-import { IoSearch } from "react-icons/io5";
+import { useRouter } from "next/navigation";
+import { FaMagnifyingGlass } from "react-icons/fa6";
 
 export const Section1 = () => {
+  const router = useRouter();
+  const handleSearch = (event: any) => {
+    event.preventDefault();
+    const city = event.target.city.value;
+    const keyword = event.target.keyword.value;
+    router.push(`/search?city=${city}&keyword=${keyword}`);
+
+  }
   return (
     <>
       <div className="bg-[#000065] py-[60px]">
         <div className="container">
-          <h1 className="font-[700] text-[28px] text-white mb-[30px] text-center">887 Việc làm IT cho Developer &quot;Chất&quot;</h1>
-          <form action="" className="flex md:flex-nowrap flex-wrap gap-x-[15px] gap-y-[12px] mb-[30px]">
-            <select className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px] ">
-              <option value="">Hà Nội</option>
-              <option value="">Hồ Chí Minh</option>
-              <option value="">Đà Nẵng</option>
+          <h1 className="font-[700] text-[28px] text-white mb-[30px] text-center">
+            887 Việc làm IT cho Developer &quot;Chất&quot;</h1>
+          <form onSubmit={handleSearch} className="flex md:flex-nowrap flex-wrap gap-x-[15px] gap-y-[12px] mb-[30px]">
+            <select name="city" className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px] ">
+              <option value="">Tất cả thành phố</option>
+              <option value="Hà Nội">Hà Nội</option>
+              <option value="Đà Nẵng">Đà Nẵng</option>
+              <option value="Hồ Chí Minh">Hồ Chí Minh</option>
             </select>
-            <input type="text" className="bg-white flex-1 pl-[20px] h-[56px] rounded-[5px] font-500] text-[16px] text-[#121212]" placeholder="Nhập từ khóa..."/>
-            <button className="bg-[#0088FF] md:w-[240px] w-full rounded-[5px] font-[500] text-[16px] text-white h-[56px] flex items-center justify-center gap-x-[5px]"><IoSearch className="text-[24px]" />Tìm Kiếm</button>
+            <input type="text" name="keyword" className="bg-white flex-1 pl-[20px] h-[56px] rounded-[5px] font-500] text-[16px] text-[#121212]" placeholder="Nhập từ khóa..."/>
+            <button className="bg-[#0088FF] md:w-[240px] w-full rounded-[5px] font-[500] text-[16px] text-white h-[56px] flex items-center justify-center gap-x-[5px]">
+              <FaMagnifyingGlass className="text-[20px] mr-[10px]" /> Tìm Kiếm
+            </button>
           </form>
           <div className="flex flex-wrap items-center gap-x-[12px]">
-            <div className="font-[500] text-[16px] text-[#DEDEDE]">Mọi người đang tìm kiếm:</div>
+            <div className="font-[500] text-[16px] text-[#DEDEDE]">
+              Mọi người đang tìm kiếm:
+            </div>
             <div  className="flex flex-wrap items-center gap-[10px]">
-              <Link href='#' className="bg-[#121212] hover:bg-[#414042] border border-[#414042] font-[500] text-[16px] text-[#DEDEDE] hover:text-white py-[8px] px-[22px] rounded-[20px]">Reactjs</Link>
+              <Link href="/search?language=ReactJS" className="border border-[#414042] bg-[#121212] hover:bg-[#414042] rounded-[20px] inline-block text-[#DEDEDE] hover:text-white font-[500] text-[16px] py-[8px] px-[22px]">
+                ReactJS
+              </Link>
+              <Link href="/search?language=Javascript" className="border border-[#414042] bg-[#121212] hover:bg-[#414042] rounded-[20px] inline-block text-[#DEDEDE] hover:text-white font-[500] text-[16px] py-[8px] px-[22px]">
+                Javascript
+              </Link>
+              <Link href="/search?language=NodeJS" className="border border-[#414042] bg-[#121212] hover:bg-[#414042] rounded-[20px] inline-block text-[#DEDEDE] hover:text-white font-[500] text-[16px] py-[8px] px-[22px]">
+                NodeJS
+              </Link>
             </div>
           </div>
         </div>
