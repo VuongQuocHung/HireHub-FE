@@ -1,6 +1,6 @@
 import { Metadata } from "next"
-import { CompanyCardItem } from "@/app/components/card/CompanyCardItem"
-import { Pagination } from "@/app/components/pagination/Pagination"
+import { Suspense } from "react"
+import { CompanyListContent } from "./CompanyListContent"
 
 export const metadata: Metadata = {
   title: "Danh sách công ty",
@@ -14,18 +14,9 @@ export default function CompanyListPage(){
       <div className="py-[60px]">
         <div className="container">
           <h2 className="font-[700] text-[28px] text-center text-[#121212] mb-[30px]">Danh sách công ty</h2>
-          {/* List */}
-          <div className="grid lg:grid-cols-3 grid-cols-2 sm:gap-[20px] gap-[10px] text-center mb-[30px]">
-              {/* Item */}
-              <CompanyCardItem />
-              <CompanyCardItem />
-              <CompanyCardItem />
-              <CompanyCardItem />
-              <CompanyCardItem />
-              <CompanyCardItem />
-              {/* End Item */}
-          </div>
-          <Pagination />
+          <Suspense fallback={null}>
+            <CompanyListContent />
+          </Suspense>
         </div>
       </div>
       {/* End Section 2 */}
