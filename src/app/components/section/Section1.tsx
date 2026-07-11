@@ -19,6 +19,7 @@ export const Section1 = () => {
         <div className="container">
           <h1 className="font-[700] text-[28px] text-white mb-[30px] text-center">
             887 Việc làm IT cho Developer &quot;Chất&quot;</h1>
+
           <form onSubmit={handleSearch} className="flex md:flex-nowrap flex-wrap gap-x-[15px] gap-y-[12px] mb-[30px]">
             <select name="city" className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px] ">
               <option value="">Tất cả thành phố</option>
@@ -31,6 +32,7 @@ export const Section1 = () => {
               <FaMagnifyingGlass className="text-[20px] mr-[10px]" /> Tìm Kiếm
             </button>
           </form>
+          
           <div className="flex flex-wrap items-center gap-x-[12px]">
             <div className="font-[500] text-[16px] text-[#DEDEDE]">
               Mọi người đang tìm kiếm:

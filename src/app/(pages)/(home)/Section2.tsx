@@ -1,5 +1,4 @@
 "use client"
-import Link from "next/link"
 import { useEffect, useState } from "react"
 import { CompanyCardItem } from "@/app/components/card/CompanyCardItem"
 
@@ -26,7 +25,6 @@ export const Section2 = () => {
 						{companyList.map((item) => (
 							<CompanyCardItem key={item.id} item={item} />
 						))}
-
           </div>
         </div>
       </div>

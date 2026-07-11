@@ -71,12 +71,6 @@ export default function CompanyDetailPage(){
             </h2>
             {/* List */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px]">
-              <JobCardItem />
-              <JobCardItem />
-              <JobCardItem />
-              <JobCardItem />
-              <JobCardItem />
-              <JobCardItem />
             </div>
           </div>
           {/* Hết Việc làm */}

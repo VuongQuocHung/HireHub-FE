@@ -5,7 +5,6 @@ export const CompanyCardItem = (props: {
   item: any
 }) => {
   const { item } = props;
-  console.log(item);
 
   return (
     <>
