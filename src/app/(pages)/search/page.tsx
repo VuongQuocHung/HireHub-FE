@@ -1,4 +1,5 @@
 import { Section1 } from "@/app/components/section/Section1";
+import { Suspense } from "react";
 import { SearchResult } from "./SearchResult";
 
 export default function Page(){
@@ -9,7 +10,9 @@ export default function Page(){
       {/* End Section 1  */}
 
       {/* Trang kết quả tìm kiếm */}
-      <SearchResult />
+      <Suspense fallback={null}>
+        <SearchResult />
+      </Suspense>
     </>
   )
 }
