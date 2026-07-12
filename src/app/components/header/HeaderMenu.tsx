@@ -12,60 +12,44 @@ export const HeaderMenu = (props: {
       link: "/search",
       childrens: [
         {
-          name: "Việc làm IT theo kỹ năng",
+          name: "Việc làm IT theo công nghệ",
           link: "/search",
           childrens: [
             {
               name: "HTML5",
-              link: "/search?language=HTML5"
+              link: "/search?technology=HTML5"
             },
             {
               name: "CSS3",
-              link: "/search?language=CSS3"
+              link: "/search?technology=CSS3"
             },
             {
               name: "Javascript",
-              link: "/search?language=Javascript"
+              link: "/search?technology=Javascript"
             },
             {
               name: "Reactjs",
-              link: "/search?language=ReactJS",
+              link: "/search?technology=ReactJS",
               childrens: []
             },
             {
               name: "Nodejs",
-              link: "/search?language=NodeJS",
+              link: "/search?technology=NodeJS",
               childrens: []
             },
             {
               name: "Javascrpit",
-              link: "/search?skill=javascript",
+              link: "/search?technology=javascript",
               childrens: []
             },
             {
               name: "HTML",
-              link: "/search?skill=html",
+              link: "/search?technology=html",
               childrens: []
             },
             {
               name: "CSS",
-              link: "/search?skill=css",
-              childrens: []
-            },
-          ]
-        },
-        {
-          name: "Việc làm IT theo công ty",
-          link: "/company/list",
-          childrens: [
-            {
-              name: "Viettel",
-              link: "/company/list?name=Viettel",
-              childrens: []
-            },
-            {
-              name: "VNPT",
-              link: "/company/list?name=VNPT",
+              link: "/search?technology=css",
               childrens: []
             },
           ]
@@ -94,17 +78,17 @@ export const HeaderMenu = (props: {
       childrens: [
         {
           name: "FPT Software",
-          link: "/seach?company=FPT Software",
+          link: "/search?company=FPT Software",
           childrens: []
         },
         {
           name: "Techcombank",
-          link: "/seach?company=Techcombank",
+          link: "/search?company=Techcombank",
           childrens: []
         },
         {
           name: "MB Bank",
-          link: "/seach?company=MB Bank",
+          link: "/search?company=MB Bank",
           childrens: []
         },
       ]

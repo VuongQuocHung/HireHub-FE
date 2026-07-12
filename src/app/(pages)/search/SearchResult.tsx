@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 
 export const SearchResult = () => {
   const searchParams = useSearchParams();
-  const language = searchParams.get('language') || '';
+  const technology = searchParams.get('technology') || '';
   const city = searchParams.get('city') || '';
+  const company = searchParams.get('company') || '';
   const [jobList, setJobList] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?language=${language}&city=${city}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}`, {
       method: 'GET'
     })
       .then(res => res.json())
@@ -20,7 +21,7 @@ export const SearchResult = () => {
           setJobList(data.jobs);
         }
       })
-  }, [language, city])
+  }, [technology, city, company])
   
   return (
     <>
@@ -29,8 +30,8 @@ export const SearchResult = () => {
           <h2 className="font-[700] text-[28px] text-[#121212] mb-[30px]">
             {jobList.length} việc làm 
             <span className="text-[#0088FF]">
-              {language} {city}
-            </span>
+              {technology} {city} {company}
+            </span> 
           </h2>
           <div 
             className="bg-white rounded-[8px] py-[10px] px-[20px] mb-[30px] flex gap-[12px] flex-wrap"
