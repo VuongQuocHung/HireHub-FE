@@ -6,7 +6,9 @@ export default function Page(){
   return (
     <>
       {/* Section 1 */}
-      <Section1 />
+      <Suspense fallback={null}>
+        <Section1 />
+      </Suspense>
       {/* End Section 1  */}
 
       {/* Trang kết quả tìm kiếm */}
