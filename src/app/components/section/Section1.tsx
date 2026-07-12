@@ -1,17 +1,19 @@
 
 "use client"
 import Link from "next/link"
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 
 export const Section1 = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const city = searchParams.get('city') || '';
+
   const handleSearch = (event: any) => {
     event.preventDefault();
     const city = event.target.city.value;
     const keyword = event.target.keyword.value;
     router.push(`/search?city=${city}&keyword=${keyword}`);
-
   }
   return (
     <>
@@ -21,7 +23,7 @@ export const Section1 = () => {
             887 Việc làm IT cho Developer &quot;Chất&quot;</h1>
 
           <form onSubmit={handleSearch} className="flex md:flex-nowrap flex-wrap gap-x-[15px] gap-y-[12px] mb-[30px]">
-            <select name="city" className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px] ">
+            <select name="city" className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px]" defaultValue={city}>
               <option value="">Tất cả thành phố</option>
               <option value="Hà Nội">Hà Nội</option>
               <option value="Đà Nẵng">Đà Nẵng</option>
