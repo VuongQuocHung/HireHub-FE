@@ -8,7 +8,8 @@ export const Section1 = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const city = searchParams.get('city') || '';
-
+  const keyword = searchParams.get('keyword') || '';
+  
   const handleSearch = (event: any) => {
     event.preventDefault();
     const city = event.target.city.value;
@@ -23,7 +24,12 @@ export const Section1 = () => {
             887 Việc làm IT cho Developer &quot;Chất&quot;</h1>
 
           <form onSubmit={handleSearch} className="flex md:flex-nowrap flex-wrap gap-x-[15px] gap-y-[12px] mb-[30px]">
-            <select name="city" className="bg-white md:w-[240px] w-full h-[56px] font-[500] text-[16px] text-[#121212] rounded-[5px] pl-[20px]" defaultValue={city}>
+            <select 
+              name="city" 
+              className="bg-white md:w-[240px] w-[100%] h-[56px] rounded-[4px] px-[20px] font-[500] text-[16px] text-[#121212]" 
+              defaultValue={city}
+            >
+
               <option value="">Tất cả thành phố</option>
               <option value="Hà Nội">Hà Nội</option>
               <option value="Đà Nẵng">Đà Nẵng</option>

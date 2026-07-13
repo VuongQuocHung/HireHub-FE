@@ -9,10 +9,11 @@ export const SearchResult = () => {
   const technology = searchParams.get('technology') || '';
   const city = searchParams.get('city') || '';
   const company = searchParams.get('company') || '';
+  const keyword = searchParams.get('keyword') || '';
   const [jobList, setJobList] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}`, {
       method: 'GET'
     })
       .then(res => res.json())
@@ -21,7 +22,7 @@ export const SearchResult = () => {
           setJobList(data.jobs);
         }
       })
-  }, [technology, city, company])
+  }, [technology, city, company, keyword]); 
   
   return (
     <>
@@ -30,7 +31,7 @@ export const SearchResult = () => {
           <h2 className="font-[700] text-[28px] text-[#121212] mb-[30px]">
             {jobList.length} việc làm 
             <span className="text-[#0088FF]">
-              {technology} {city} {company}
+              {technology} {city} {company} {keyword}
             </span> 
           </h2>
           <div 
