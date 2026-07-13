@@ -1,19 +1,22 @@
 "use client"
 import { JobCardItem } from "@/app/components/card/JobCardItem";
 import { Pagination } from "@/app/components/pagination/Pagination";
-import { useSearchParams } from "next/navigation";
+import { positionList } from "@/config/variable";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const SearchResult = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const technology = searchParams.get('technology') || '';
   const city = searchParams.get('city') || '';
   const company = searchParams.get('company') || '';
   const keyword = searchParams.get('keyword') || '';
+  const position = searchParams.get('position') || '';
   const [jobList, setJobList] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}`, {
       method: 'GET'
     })
       .then(res => res.json())
@@ -22,8 +25,18 @@ export const SearchResult = () => {
           setJobList(data.jobs);
         }
       })
-  }, [technology, city, company, keyword]); 
+  }, [technology, city, company, keyword, position]); 
   
+  const handleFilterPosition = (event: any) => {
+    const value = event.target.value;
+    const params = new URLSearchParams(searchParams.toString());
+    if(value){
+      params.set('position', value);
+    } else {
+      params.delete('position');
+    }
+    router.push(`?${params.toString()}`)
+  }
   return (
     <>
       <div className="">
@@ -40,14 +53,17 @@ export const SearchResult = () => {
               boxShadow: "0px 4px 20px 0px #0000000F"
             }}
           >
-            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
-              <option value="">Cấp bậc</option>
-              <option value="">Intern</option>
-              <option value="">Fresher</option>
-              <option value="">Junior</option>
-              <option value="">Middle</option>
-              <option value="">Senior</option>
-              <option value="">Manager</option>
+            <select 
+              className="border border-[#DEDEDE] rounded-[20px] h-[36px] px-[18px] font-[400] text-[16px] text-[#414042]"
+              onChange={handleFilterPosition}
+              defaultValue={position}
+            >
+              {positionList.map((item, index) => (
+                <option key={index} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+
             </select>
             <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
               <option value="">Hình thức làm việc</option>

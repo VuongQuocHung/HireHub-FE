@@ -9,7 +9,7 @@ export const Section1 = () => {
   const searchParams = useSearchParams();
   const city = searchParams.get('city') || '';
   const keyword = searchParams.get('keyword') || '';
-  
+
   const handleSearch = (event: any) => {
     event.preventDefault();
     const city = event.target.city.value;
@@ -35,7 +35,14 @@ export const Section1 = () => {
               <option value="Đà Nẵng">Đà Nẵng</option>
               <option value="Hồ Chí Minh">Hồ Chí Minh</option>
             </select>
-            <input type="text" name="keyword" className="bg-white flex-1 pl-[20px] h-[56px] rounded-[5px] font-500] text-[16px] text-[#121212]" placeholder="Nhập từ khóa..."/>
+            <input 
+              type="text" 
+              name="keyword" 
+              placeholder="Nhập từ khoá..." 
+              className="md:flex-1 flex-none w-[100%] bg-white h-[56px] rounded-[4px] px-[20px] font-[500] text-[16px]" 
+              defaultValue={keyword} 
+            />
+
             <button className="bg-[#0088FF] md:w-[240px] w-full rounded-[5px] font-[500] text-[16px] text-white h-[56px] flex items-center justify-center gap-x-[5px]">
               <FaMagnifyingGlass className="text-[20px] mr-[10px]" /> Tìm Kiếm
             </button>
