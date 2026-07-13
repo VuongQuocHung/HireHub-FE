@@ -1,7 +1,7 @@
 "use client"
 import { JobCardItem } from "@/app/components/card/JobCardItem";
 import { Pagination } from "@/app/components/pagination/Pagination";
-import { positionList } from "@/config/variable";
+import { positionList, workingFormList } from "@/config/variable";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -12,11 +12,13 @@ export const SearchResult = () => {
   const city = searchParams.get('city') || '';
   const company = searchParams.get('company') || '';
   const keyword = searchParams.get('keyword') || '';
+  const workingForm = searchParams.get('workingForm') || '';
   const position = searchParams.get('position') || '';
+
   const [jobList, setJobList] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}`, {
       method: 'GET'
     })
       .then(res => res.json())
@@ -25,7 +27,7 @@ export const SearchResult = () => {
           setJobList(data.jobs);
         }
       })
-  }, [technology, city, company, keyword, position]); 
+  }, [technology, city, company, keyword, position, workingForm]); 
   
   const handleFilterPosition = (event: any) => {
     const value = event.target.value;
@@ -34,6 +36,17 @@ export const SearchResult = () => {
       params.set('position', value);
     } else {
       params.delete('position');
+    }
+    router.push(`?${params.toString()}`)
+  }
+
+  const handleFilterWorkingForm  = (event: any) => {
+    const value = event.target.value;
+    const params = new URLSearchParams(searchParams.toString());
+    if(value){
+      params.set('workingForm', value);
+    } else {
+      params.delete('workingForm');
     }
     router.push(`?${params.toString()}`)
   }
@@ -65,11 +78,17 @@ export const SearchResult = () => {
               ))}
 
             </select>
-            <select className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
-              <option value="">Hình thức làm việc</option>
-              <option value="">Tại văn phòng</option>
-              <option value="">Làm từ xa</option>
-              <option value="">Linh hoạt</option>
+            <select 
+              className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]"
+              onChange={handleFilterWorkingForm}
+              defaultValue={workingForm}
+              >
+              {workingFormList.map((item, index) => (
+                <option key={index} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+
             </select>
           </div>
 
