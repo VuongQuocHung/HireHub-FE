@@ -8,20 +8,20 @@ import { toast, Toaster } from "sonner";
 
 export const JobList = () => {
   const [jobList, setJobList] = useState<any[]>([]);
-  const [pages, setPage] = useState(1);
+  const [page, setPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
   const [count, setCount] = useState(0);
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list?page=${pages}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/job/list?page=${page}`, {
       method: 'GET',
       credentials: 'include'
     })
       .then(res => res.json())
       .then(data => {
         setJobList(data.jobs);
-        setTotalPage(totalPage);
+        setTotalPage(data.totalPage);
       })
-  }, [pages, count])
+  }, [page, count])
 
   const handlePagination = (event: any) => {
     const value = event.target.value;
@@ -29,7 +29,6 @@ export const JobList = () => {
   }
 
   const handleDeleteJob = (id: string) => {
-    console.log(id);
     const isConfirm = confirm("Bạn có chắn chắn muốn xóa công việc này không");
     
     if(!isConfirm) return;

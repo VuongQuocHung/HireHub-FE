@@ -1,6 +1,5 @@
 "use client"
 import { JobCardItem } from "@/app/components/card/JobCardItem";
-import { Pagination } from "@/app/components/pagination/Pagination";
 import { positionList, workingFormList } from "@/config/variable";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,20 +13,24 @@ export const SearchResult = () => {
   const keyword = searchParams.get('keyword') || '';
   const workingForm = searchParams.get('workingForm') || '';
   const position = searchParams.get('position') || '';
+  const page = searchParams.get('page') || '';
+  const [totalPage, setTotalPage] = useState(1);
 
   const [jobList, setJobList] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}&page=${page}`, {
       method: 'GET'
     })
       .then(res => res.json())
       .then(data => {
         if(data.code == 'success'){
           setJobList(data.jobs);
+          setTotalPage(data.totalPage);
+          console.log(totalPage);
         }
       })
-  }, [technology, city, company, keyword, position, workingForm]); 
+  }, [technology, city, company, keyword, position, workingForm, page]); 
   
   const handleFilterPosition = (event: any) => {
     const value = event.target.value;
@@ -47,6 +50,17 @@ export const SearchResult = () => {
       params.set('workingForm', value);
     } else {
       params.delete('workingForm');
+    }
+    router.push(`?${params.toString()}`)
+  }
+
+  const handlePagination = (event: any) => {
+    const value = event.target.value;
+    const params = new URLSearchParams(searchParams.toString());
+    if(value){
+      params.set('page', value);
+    } else {
+      params.delete('page');
     }
     router.push(`?${params.toString()}`)
   }
@@ -98,7 +112,21 @@ export const SearchResult = () => {
               <JobCardItem key={item.id} item={item} />
             ))}
           </div> 
-          <Pagination />
+
+          {totalPage > 1 && (
+            <div className="mt-[30px] mb-[60px]">
+              <select 
+                className="border border-[#DEDEDE] rounded-[8px] py-[12px] px-[18px] font-[400] text-[16px] text-[#414042]"
+                onChange={handlePagination}
+                defaultValue={page}
+              >
+                {Array(totalPage).fill("").map((_, index) => (
+                  <option key={index} value={index+1}>Trang {index+1}</option>
+                ))}
+              </select>
+            </div>
+          )}
+        
         </div>
       </div>
     </>
