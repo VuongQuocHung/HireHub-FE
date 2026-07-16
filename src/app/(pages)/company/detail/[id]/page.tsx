@@ -7,7 +7,21 @@ export const metadata: Metadata = {
   description: "Mô tả trang chi tiết công ty...",
 }
 
-export default function CompanyDetailPage(){
+
+export default async function CompanyDetailPage({ params }: {
+  params: { id: string }
+}) {
+  const { id } = await params;
+
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/detail/${id}`);
+  const data = await res.json();
+  let companyDetail: any = null;
+  let jobs: any = null;
+  if(data.code == "success") {
+    companyDetail = data.companyDetail;
+    jobs = data.jobs;
+  }
+
   return (
     <>
       <div className="pt-[30px] pb-[60px]">
@@ -16,14 +30,18 @@ export default function CompanyDetailPage(){
           <div className="border border-[#DEDEDE] rounded-[8px] p-[20px]">
             <div className="flex gap-[12px] mb-[20px]">
               <div className="w-[100px]">
-                <img src="/assets/images/demo-cong-ty-2.jpg" alt="LG CNS Việt Nam" className="aspect-square object-cover rounded-[4px]"/>
+                <img 
+                  src={companyDetail.logo}
+                  alt={companyDetail.companyName}
+                  className="aspect-square object-cover rounded-[4px]"
+                />
               </div>
               <div className="flex-1">
-                <div className="font-[700] text-[28px] mb-[10px]">LG CNS Việt Nam
+                <div className="font-[700] text-[28px] mb-[10px]">{companyDetail.companyName}
                 </div>
                 <div className="flex items-center gap-[8px] font-[400] text-[14px] text-[#121212]">
                   <FaLocationDot className="text-[16px] "/>
-                  <span className="flex-1">Tầng 15, tòa Keangnam Landmark 72, Mễ Trì, Nam Tu Liem, Ha Noi</span>
+                  <span className="flex-1">{companyDetail.address}</span>
                 </div>
               </div>
             </div>
@@ -32,25 +50,25 @@ export default function CompanyDetailPage(){
               <div className="flex flex-col gap-[10px]">
                 <div className="font-[400] text-[16px] text-[#A6A6A6]">
                   Mô hình công ty:
-                  <span className="text-[#121212] ml-[5px]">Sản phẩm</span>
+                  <span className="text-[#121212] ml-[5px]">{companyDetail.companyModel}</span>
                 </div>
               </div>
               
               <div className="flex flex-col gap-[10px]">
                 <div className="font-[400] text-[16px] text-[#A6A6A6]">Quy mô công ty:
-                <span className="text-[#121212] ml-[5px]">151 - 300 nhân viên</span>
+                <span className="text-[#121212] ml-[5px]">{companyDetail.companyEmployees}</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-[10px]">
                 <div className="font-[400] text-[16px] text-[#A6A6A6]">Thời gian làm việc:
-                  <span className="text-[#121212] ml-[5px]">Thứ 2 - Thứ 6</span>
+                  <span className="text-[#121212] ml-[5px]">{companyDetail.workingTime}</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-[10px]">
                 <div className="font-[400] text-[16px] text-[#A6A6A6]">Làm việc ngoài giờ:
-                <span className="text-[#121212] ml-[5px]">Không có OT</span>
+                <span className="text-[#121212] ml-[5px]">{companyDetail.workOvertime}</span>
                 </div>
               </div>
             </div>
@@ -59,7 +77,7 @@ export default function CompanyDetailPage(){
 
           {/* Mô tả chi tiết */}
           <div className="border border-[#DEDEDE] rounded-[8px] p-[20px] mt-[20px]">
-            Mô tả chi tiết
+            <div dangerouslySetInnerHTML={{ __html: companyDetail.description }} />
           </div>
           {/* Hết Mô tả chi tiết */}
 
@@ -67,7 +85,7 @@ export default function CompanyDetailPage(){
           {/* Việc làm */}
           <div className="mt-[30px]">
             <h2 className="font-[700] text-[28px] text-[#121212] mb-[20px]">
-              Công ty có 6 việc làm
+              Công ty có {jobs.length} việc làm
             </h2>
             {/* List */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px]">
