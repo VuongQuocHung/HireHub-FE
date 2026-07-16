@@ -2,7 +2,7 @@ import { positionList, workingFormList } from "@/config/variable";
 import { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowRightLong, FaBriefcase, FaLocationDot, FaUserTie } from "react-icons/fa6";
-
+import { FormApplyPage } from "./FormApply";
 export const metadata: Metadata = {
   title: "Chi tiết công việc",
   description: "Mô tả trang chi tiết công việc...",
@@ -43,7 +43,7 @@ export default async function JobDetailPage({ params }: {
                 <div className="font-[700] text-[20px] text-[#0088FF] sm:mb-[20px] mb-[10px]">
                   {jobDetail.salaryMin.toLocaleString("en-US")}$ - {jobDetail.salaryMax.toLocaleString("en-US")}$
                 </div>
-                <Link href='/user/login' className="bg-[#0088FF] rounded-[4px] text-white font-[700] text-[16px] flex items-center justify-center h-[48px] mb-[20px]">
+                <Link href='#applyForm' className="bg-[#0088FF] rounded-[4px] text-white font-[700] text-[16px] flex items-center justify-center h-[48px] mb-[20px]">
                   Ứng tuyển
                 </Link>
 
@@ -84,39 +84,12 @@ export default async function JobDetailPage({ params }: {
               {/* Hết Mô tả chi tiết */}
 
               {/* Form ứng tuyển */}
-              <div className="mt-[20px] border border-[#DEDEDE] rounded-[8px] p-[20px]">
-                <h2 className="font-[700] text-[20px] text-[#000000] mb-[20px]">Ứng tuyển ngay</h2>
+              <div id="applyForm" className="mt-[20px] border border-[#DEDEDE] rounded-[8px] p-[20px]">
+                <h2 className="font-[700] text-[20px] text-[#000000] mb-[20px]">
+                  Ứng tuyển ngay
+                  </h2>
                 {/* Form */}
-                <form action="">
-                  <div className="mb-[15px]">
-                    <label htmlFor="fullName" className=" block font-[500] text-[14px] text-black mb-[5px]">
-                      Họ tên *
-                    </label>
-                    <input type="text" id="fullName" className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-20px] font-[500] text-[14px] text-black" />
-                  </div>
-
-                  <div className="mb-[15px]">
-                    <label htmlFor="email" className=" block font-[500] text-[14px] text-black mb-[5px]">
-                      Email *
-                    </label>
-                    <input type="email" id="email" className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-20px] font-[500] text-[14px] text-black" />
-                  </div>
-
-                  <div className="mb-[15px]">
-                    <label htmlFor="phoneNumber" className=" block font-[500] text-[14px] text-black mb-[5px]">
-                      Số điện thoại *
-                    </label>
-                    <input type="text" id="phoneNumber" className="w-[100%] h-[46px] border border-[#DEDEDE] rounded-[4px] py-[14px] px-20px] font-[500] text-[14px] text-black" />
-                  </div>
-
-                  <div className="mb-[15px]">
-                    <label htmlFor="fileCV" className=" block font-[500] text-[14px] text-black mb-[5px]">
-                      File CV dạng PDF *
-                    </label>
-                    <input type="file" name="" id="fileCV" accept="application/pdf" className="" />
-                  </div>
-                  <button className="w-[100%] h-[48px] rounded-[4px] bg-[#0088FF] font-[700] text-[16px] text-white">Gửi CV ứng tuyển</button>
-                </form>
+                <FormApplyPage id={id}/>
               </div>
               {/* Hết Form ứng tuyển */}
             </div>
