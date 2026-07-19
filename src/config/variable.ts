@@ -39,3 +39,22 @@ export const workingFormList = [
     value: "flexible"
   }
 ];
+
+
+export const statusList = [
+  {
+    label: "Chưa duyệt",
+    value: "initial"
+  },
+  {
+    label: "Đã duyệt",
+    value: "approved"
+  },
+  {
+    label: "Từ chối",
+    value: "rejected"
+  }
+];
+
+
+

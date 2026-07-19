@@ -1,8 +1,5 @@
-import { Pagination } from "@/app/components/pagination/Pagination"
 import { Metadata } from "next"
-import Link from "next/link"
-import { CvCardItem } from "@/app/components/card/CvCardItem"
-
+import { CVList } from "./CVList" 
 export const metadata: Metadata = {
   title: "Quản lý CV",
   description: "Mô tả trang quản lý CV...",
@@ -17,15 +14,7 @@ export default function CompanyManageCVListPage() {
             Quản lý CV
           </h2>
 
-          <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
-            <CvCardItem />
-            <CvCardItem />
-            <CvCardItem />
-            <CvCardItem />
-            <CvCardItem />
-            <CvCardItem />
-          </div>
-          <Pagination />
+          <CVList />
         </div>
       </div>
     </>
