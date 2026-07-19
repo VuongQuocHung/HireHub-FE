@@ -27,7 +27,6 @@ export const SearchResult = () => {
         if(data.code == 'success'){
           setJobList(data.jobs);
           setTotalPage(data.totalPage);
-          console.log(totalPage);
         }
       })
   }, [technology, city, company, keyword, position, workingForm, page]); 
