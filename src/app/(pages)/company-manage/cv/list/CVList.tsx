@@ -4,12 +4,13 @@ import { positionList, statusList, workingFormList } from "@/config/variable"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { FaBriefcase, FaCircleCheck, FaEnvelope, FaEye, FaPhone, FaUserTie } from "react-icons/fa6"
+import { toast, Toaster } from "sonner"
 
 export const CVList = () => {
   const [cvList, setCVList] = useState<any[]>([]);
   const [page, setPage] = useState(1); // số trang hiện tại
   const [totalPage, setTotalPage] = useState(1); // tổng số trang
-
+  const [count, setCount] = useState(0);
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/cv/list?page=${page}`, {
       method: 'GET',
@@ -20,15 +21,63 @@ export const CVList = () => {
         setCVList(data.cvList);
         setTotalPage(data.totalPage);
     })
-  }, [page])
+  }, [page, count])
 
   const handlePagination = (event: any) => {
     const value = event.target.value;
     setPage(parseInt(value));
   }
 
+  const handleChangeStatus = (id: string, status: string) => {
+    const dataFinal = {
+      status: status
+    }
+
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/cv/change-status/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(dataFinal),
+      credentials: "include",
+    })
+      .then(data => data.json())
+      .then(data => {
+        if(data.code === "error") {
+          toast.error(data.message);
+        }
+
+        if(data.code === "success") {
+          toast.success(data.message);
+          setCount(count + 1);
+        } 
+      })
+  }
+
+  const handleDelete = (id: string) => {
+    const isConfirm = confirm("Bạn có chắc muốn xóa CV này?");
+    if(!isConfirm) return;
+
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/cv/delete/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
+    .then(res => res.json())
+      .then(data => {
+        if(data.code === "error") {
+          toast.error(data.message);
+        }
+
+        if(data.code === "success") {
+          toast.success(data.message);
+          setCount(count + 1);
+        }
+    })
+  }
+
   return (
     <>
+      <Toaster position="top-right" expand={true} richColors closeButton />
       <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
         {cvList.map((item: any) => {
           const positionLabel = positionList.find((pos) => pos.value === item.jobPosition)?.label;
@@ -84,18 +133,23 @@ export const CVList = () => {
                   Xem
                 </Link>
                 {item.status !== "approved" && (
-                  <Link href="#" className="bg-[#9FDB7C] rounded-[4px] font-[400] text-[14px] text-black inline-block py-[8px] px-[20px]">
+                  <button 
+                    onClick={() => handleChangeStatus(item.id, "approved")} 
+                    className="bg-[#9FDB7C] rounded-[4px] font-[400] text-[14px] text-black inline-block py-[8px] px-[20px]">
                     Duyệt
-                  </Link>
+                  </button>
                 )}
                 {item.status !== "rejected" && (
-                  <Link href="#" className="bg-[#FF5100] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]">
+                  <button 
+                    onClick={() => handleChangeStatus(item.id, "rejected")}
+                    className="bg-[#FF5100] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]"
+                  >
                     Từ chối
-                  </Link>
+                  </button>
                 )}
-                <Link href="#" className="bg-[#FF0000] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]">
+                <button onClick={() => handleDelete(item.id)} className="bg-[#FF0000] rounded-[4px] font-[400] text-[14px] text-white inline-block py-[8px] px-[20px]">
                   Xóa
-                </Link>
+                </button>
               </div>
             </div>
           )
