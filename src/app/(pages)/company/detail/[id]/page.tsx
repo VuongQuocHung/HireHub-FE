@@ -13,7 +13,10 @@ export default async function CompanyDetailPage({ params }: {
 }) {
   const { id } = await params;
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/detail/${id}`);
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/company/detail/${id}`
+  );
+
   const data = await res.json();
   let companyDetail: any = null;
   let jobs: any = null;
@@ -88,8 +91,12 @@ export default async function CompanyDetailPage({ params }: {
               Công ty có {jobs.length} việc làm
             </h2>
             {/* List */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px]">
+            <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
+              {jobs.map((item: any) => (
+                <JobCardItem key={item.id} item={item} />
+              ))}
             </div>
+
           </div>
           {/* Hết Việc làm */}
         </div>
