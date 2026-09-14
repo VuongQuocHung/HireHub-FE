@@ -1,12 +1,12 @@
 "use client"
 import { positionList, workingFormList } from "@/config/variable";
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react";
 import { FaBriefcase, FaLocationDot, FaUserTie } from "react-icons/fa6"
+import { createEntitySlug } from "@/lib/seo";
+import type { JobSummary } from "@/lib/public-api";
 
 export const JobCardItem = (props: {
-  item: any
+  item: JobSummary
 }) => {
   const {item} = props;
   const positionLabel = positionList.find((pos) => pos.value === item.position)?.label;
@@ -15,7 +15,7 @@ export const JobCardItem = (props: {
   return (
     <>
       <Link 
-        href={`/job/detail/${item.id}`}
+        href={`/job/detail/${createEntitySlug(item.title, item.id)}`}
         className="border border-[#DEDEDE] rounded-[8px] relative"
         style={{
           background: "linear-gradient(180deg, #F6F6F6 2.38%, #FFFFFF 70.43%)"
@@ -62,7 +62,7 @@ export const JobCardItem = (props: {
           </div>
 
           <div className="bg-white rounded-[8px] mt-[20px] mb-[20px] flex flex-wrap gap-[8px] justify-center">
-            {item.technologies.map((tech: any, index: number) => (
+            {item.technologies.map((tech: string, index: number) => (
               <div key={index} className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[16px] font-[400] text-[#414042] gap-[12px]">
                 {tech}
               </div>

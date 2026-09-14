@@ -3,7 +3,8 @@ import { FormRegister } from "./FormRegister"
 
 export const metadata: Metadata = {
   title: "Đăng ký (Ứng viên)",
-  description: "Mô tả trang đăng ký (Ứng viên)...",
+  description: "Đăng ký tài khoản ứng viên ITJobs.",
+  robots: { index: false, follow: false },
 }
 
 export default function UserRegisterPage() {

@@ -1,10 +1,19 @@
-import Link from "next/link";
-import { FaUserTie } from "react-icons/fa6";
-import { IoSearch } from "react-icons/io5";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Section1 } from "@/app/components/section/Section1";
-import { Pagination } from "@/app/components/pagination/Pagination";
 import { Section2 } from "./Section2";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Việc làm IT dành cho Developer",
+  description:
+    "Tìm việc làm IT mới nhất, khám phá các nhà tuyển dụng công nghệ và ứng tuyển trực tuyến tại ITJobs.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function Home() {
   return (
     <>

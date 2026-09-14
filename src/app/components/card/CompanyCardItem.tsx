@@ -1,8 +1,10 @@
 import Link from "next/link"
 import { FaUserTie } from "react-icons/fa6"
+import { createEntitySlug } from "@/lib/seo";
+import type { CompanySummary } from "@/lib/public-api";
 
 export const CompanyCardItem = (props: {
-  item: any
+  item: CompanySummary
 }) => {
   const { item } = props;
 
@@ -10,7 +12,7 @@ export const CompanyCardItem = (props: {
     <>
       {/* Item */}
       <Link 
-        href={`/company/detail/${item.id}`}
+        href={`/company/detail/${createEntitySlug(item.companyName, item.id)}`}
         className="border border-[#DEDEDE] rounded-[8px] relative"
         style={{
           background: "linear-gradient(180deg, #F6F6F6 2.38%, #FFFFFF 70.43%)"

@@ -2,9 +2,15 @@
 import { JobCardItem } from "@/app/components/card/JobCardItem";
 import { positionList, workingFormList } from "@/config/variable";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import type { JobSummary } from "@/lib/public-api";
+import type { ChangeEvent } from "react";
 
-export const SearchResult = () => {
+type SearchResultProps = {
+  jobList: JobSummary[];
+  totalPage: number;
+};
+
+export const SearchResult = ({ jobList, totalPage }: SearchResultProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const technology = searchParams.get('technology') || '';
@@ -14,24 +20,8 @@ export const SearchResult = () => {
   const workingForm = searchParams.get('workingForm') || '';
   const position = searchParams.get('position') || '';
   const page = searchParams.get('page') || '';
-  const [totalPage, setTotalPage] = useState(1);
-
-  const [jobList, setJobList] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/search?technology=${technology}&city=${city}&company=${company}&keyword=${keyword}&position=${position}&workingForm=${workingForm}&page=${page}`, {
-      method: 'GET'
-    })
-      .then(res => res.json())
-      .then(data => {
-        if(data.code == 'success'){
-          setJobList(data.jobs);
-          setTotalPage(data.totalPage);
-        }
-      })
-  }, [technology, city, company, keyword, position, workingForm, page]); 
   
-  const handleFilterPosition = (event: any) => {
+  const handleFilterPosition = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     const params = new URLSearchParams(searchParams.toString());
     if(value){
@@ -42,7 +32,7 @@ export const SearchResult = () => {
     router.push(`?${params.toString()}`)
   }
 
-  const handleFilterWorkingForm  = (event: any) => {
+  const handleFilterWorkingForm  = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     const params = new URLSearchParams(searchParams.toString());
     if(value){
@@ -53,7 +43,7 @@ export const SearchResult = () => {
     router.push(`?${params.toString()}`)
   }
 
-  const handlePagination = (event: any) => {
+  const handlePagination = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     const params = new URLSearchParams(searchParams.toString());
     if(value){

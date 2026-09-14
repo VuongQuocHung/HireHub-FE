@@ -1,28 +1,73 @@
 import { Metadata } from "next";
 import { JobCardItem } from "@/app/components/card/JobCardItem";
 import { FaLocationDot } from "react-icons/fa6";
+import { getCompanyDetail } from "@/lib/public-api";
+import { createEntitySlug, createMetaDescription } from "@/lib/seo";
+import { notFound, permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Chi tiết công ty",
-  description: "Mô tả trang chi tiết công ty...",
-}
+type PageProps = {
+  params: Promise<{ id: string }>;
+};
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id: segment } = await params;
+  const result = await getCompanyDetail(segment);
 
-export default async function CompanyDetailPage({ params }: {
-  params: { id: string }
-}) {
-  const { id } = await params;
+  if (!result) {
+    return {
+      title: "Không tìm thấy công ty",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/company/detail/${id}`
+  const { companyDetail } = result;
+  const canonicalSlug = createEntitySlug(
+    companyDetail.companyName,
+    companyDetail.id,
+  );
+  const description = createMetaDescription(
+    companyDetail.description,
+    `Khám phá thông tin và việc làm đang tuyển tại ${companyDetail.companyName}.`,
   );
 
-  const data = await res.json();
-  let companyDetail: any = null;
-  let jobs: any = null;
-  if(data.code == "success") {
-    companyDetail = data.companyDetail;
-    jobs = data.jobs;
+  return {
+    title: companyDetail.companyName,
+    description,
+    alternates: {
+      canonical: `/company/detail/${canonicalSlug}`,
+    },
+    openGraph: {
+      type: "website",
+      title: companyDetail.companyName,
+      description,
+      url: `/company/detail/${canonicalSlug}`,
+      images: companyDetail.logo ? [companyDetail.logo] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: companyDetail.companyName,
+      description,
+      images: companyDetail.logo ? [companyDetail.logo] : [],
+    },
+  };
+}
+
+export default async function CompanyDetailPage({ params }: PageProps) {
+  const { id: segment } = await params;
+  const result = await getCompanyDetail(segment);
+
+  if (!result) {
+    notFound();
+  }
+
+  const { companyDetail, jobs } = result;
+  const canonicalSlug = createEntitySlug(
+    companyDetail.companyName,
+    companyDetail.id,
+  );
+
+  if (segment !== canonicalSlug) {
+    permanentRedirect(`/company/detail/${canonicalSlug}`);
   }
 
   return (
@@ -40,8 +85,9 @@ export default async function CompanyDetailPage({ params }: {
                 />
               </div>
               <div className="flex-1">
-                <div className="font-[700] text-[28px] mb-[10px]">{companyDetail.companyName}
-                </div>
+                <h1 className="font-[700] text-[28px] mb-[10px]">
+                  {companyDetail.companyName}
+                </h1>
                 <div className="flex items-center gap-[8px] font-[400] text-[14px] text-[#121212]">
                   <FaLocationDot className="text-[16px] "/>
                   <span className="flex-1">{companyDetail.address}</span>
@@ -80,7 +126,7 @@ export default async function CompanyDetailPage({ params }: {
 
           {/* Mô tả chi tiết */}
           <div className="border border-[#DEDEDE] rounded-[8px] p-[20px] mt-[20px]">
-            <div dangerouslySetInnerHTML={{ __html: companyDetail.description }} />
+            <div dangerouslySetInnerHTML={{ __html: companyDetail.description ?? "" }} />
           </div>
           {/* Hết Mô tả chi tiết */}
 
@@ -92,7 +138,7 @@ export default async function CompanyDetailPage({ params }: {
             </h2>
             {/* List */}
             <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-[20px]">
-              {jobs.map((item: any) => (
+              {jobs.map((item) => (
                 <JobCardItem key={item.id} item={item} />
               ))}
             </div>

@@ -2,7 +2,8 @@ import { Metadata } from "next"
 import { FormLogin } from "./FormLogin"
 export const metadata: Metadata = {
   title: "Đăng nhập (Nhà tuyển dụng)",
-  description: "Mô tả trang đăng nhập (Nhà tuyển dụng)...",
+  description: "Đăng nhập tài khoản nhà tuyển dụng ITJobs.",
+  robots: { index: false, follow: false },
 }
 
 export default function CompanyLoginPage() {

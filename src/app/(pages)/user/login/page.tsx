@@ -3,7 +3,8 @@ import { FormLogin } from "./FormLogin"
 
 export const metadata: Metadata = {
   title: "Đăng nhập (Ứng viên)",
-  description: "Mô tả trang đăng nhập (Ứng viên)...",
+  description: "Đăng nhập tài khoản ứng viên ITJobs.",
+  robots: { index: false, follow: false },
 }
 
 export default function UserLoginPage() {

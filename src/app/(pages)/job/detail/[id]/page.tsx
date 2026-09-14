@@ -3,26 +3,74 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { FaArrowRightLong, FaBriefcase, FaLocationDot, FaUserTie } from "react-icons/fa6";
 import { FormApplyPage } from "./FormApply";
-export const metadata: Metadata = {
-  title: "Chi tiết công việc",
-  description: "Mô tả trang chi tiết công việc...",
+import { notFound, permanentRedirect } from "next/navigation";
+import { getJobDetail } from "@/lib/public-api";
+import {
+  createEntitySlug,
+  createMetaDescription,
+  extractEntityId,
+} from "@/lib/seo";
+
+type PageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id: segment } = await params;
+  const jobDetail = await getJobDetail(segment);
+
+  if (!jobDetail) {
+    return {
+      title: "Không tìm thấy công việc",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonicalSlug = createEntitySlug(jobDetail.title, jobDetail.id);
+  const description = createMetaDescription(
+    jobDetail.description,
+    `Ứng tuyển vị trí ${jobDetail.title} tại ${jobDetail.companyName}.`,
+  );
+
+  return {
+    title: `${jobDetail.title} tại ${jobDetail.companyName}`,
+    description,
+    alternates: {
+      canonical: `/job/detail/${canonicalSlug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: `${jobDetail.title} tại ${jobDetail.companyName}`,
+      description,
+      url: `/job/detail/${canonicalSlug}`,
+      images: jobDetail.images?.filter(Boolean) ?? [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${jobDetail.title} tại ${jobDetail.companyName}`,
+      description,
+      images: jobDetail.images?.filter(Boolean) ?? [],
+    },
+  };
 }
 
-export default async function JobDetailPage({ params }: {
-  params: {
-    id: string
-  }
-}) {
-  const { id } = await params;
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/job/detail/${id}`);
-  const data = await res.json();
-  let jobDetail: any = null;
-  if (data.code === "success") {
-    jobDetail = data.jobDetail;
+export default async function JobDetailPage({ params }: PageProps) {
+  const { id: segment } = await params;
+  const jobDetail = await getJobDetail(segment);
+
+  if (!jobDetail) {
+    notFound();
   }
 
-  const positionLabel = positionList.find((item: any) => item.value == jobDetail.position)?.label;
-  const workingFormLabel = workingFormList.find((item: any) => item.value == jobDetail.workingForm)?.label;
+  const id = extractEntityId(segment);
+  const canonicalSlug = createEntitySlug(jobDetail.title, jobDetail.id);
+
+  if (segment !== canonicalSlug) {
+    permanentRedirect(`/job/detail/${canonicalSlug}`);
+  }
+
+  const positionLabel = positionList.find((item) => item.value === jobDetail.position)?.label;
+  const workingFormLabel = workingFormList.find((item) => item.value === jobDetail.workingForm)?.label;
 
   return (
     <>
@@ -34,9 +82,9 @@ export default async function JobDetailPage({ params }: {
             <div className="">
               {/* Thông tin công việc */}
               <div className="border border-[#DEDEDE] rounded-[8px] p-[20px]">
-                <h3 className="font-[700] sm:text-[28px] text-[24px] text-[#121212] line-clamp-2 mb-[10px]">
+                <h1 className="font-[700] sm:text-[28px] text-[24px] text-[#121212] line-clamp-2 mb-[10px]">
                   {jobDetail.title}
-                </h3>
+                </h1>
                 <div className="font-[400] text-[16px] text-[#121212] mb-[10px]">
                   {jobDetail.companyName}
                 </div>
@@ -64,15 +112,15 @@ export default async function JobDetailPage({ params }: {
                   <FaBriefcase className="text-[16px]" /> {workingFormLabel}
                 </div>
                 <div className="flex justify-start items-center gap-x-[8px] font-[400] text-[14px] text-[#121212] mb-[6px]">
-                  <FaLocationDot className="text-[16px]" /> {jobDetail.address}
+                  <FaLocationDot className="text-[16px]" /> {jobDetail.companyAddress}
                 </div>
 
                 <div className="bg-white rounded-[8px] mt-[20px] mb-[20px] flex flex-wrap gap-[8px] justify-start">
-                  {jobDetail.technologies.map((tech: string, index: number) => {
-                    <div className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[12px] font-[400] text-[#414042] gap-[12px]">
+                  {jobDetail.technologies.map((tech: string, index: number) => (
+                    <div key={index} className="rounded-[20px] border border-[#DEDEDE] py-[8px] px-[18px] text-[12px] font-[400] text-[#414042] gap-[12px]">
                       {tech}
                     </div>
-                  })}
+                  ))}
                 </div>
               </div>
               {/* Hết thông tin công việc */}
@@ -89,7 +137,7 @@ export default async function JobDetailPage({ params }: {
                   Ứng tuyển ngay
                   </h2>
                 {/* Form */}
-                <FormApplyPage id={id}/>
+                <FormApplyPage id={id ?? jobDetail.id}/>
               </div>
               {/* Hết Form ứng tuyển */}
             </div>
@@ -109,7 +157,7 @@ export default async function JobDetailPage({ params }: {
                     <div className="font-[700] text-[18px] text-[#121212] mb-[10px]">
                       {jobDetail.companyName}
                     </div>
-                    <Link href={`/company/detail/${jobDetail.companyId}`} className="flex items-center gap-[10px] font-[400] text-[16px] text-[#0088FF]">
+                    <Link href={`/company/detail/${createEntitySlug(jobDetail.companyName, jobDetail.companyId)}`} className="flex items-center gap-[10px] font-[400] text-[16px] text-[#0088FF]">
                       Xem công ty <FaArrowRightLong className="" />
                     </Link>
                   </div>
@@ -133,7 +181,7 @@ export default async function JobDetailPage({ params }: {
 
                   <div className="flex flex-wrap justify-between font-[400] text-[16px]">
                     <div className="text-[#A6A6A6]">Làm việc ngoài giờ</div>
-                    <div className="text-[#121212]">{jobDetail.companyOT}</div>
+                    <div className="text-[#121212]">{jobDetail.companyWorkOvertime}</div>
                   </div>
                 </div>
               </div>

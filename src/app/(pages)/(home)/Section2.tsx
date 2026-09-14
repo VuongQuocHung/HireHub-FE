@@ -1,18 +1,9 @@
-"use client"
-import { useEffect, useState } from "react"
 import { CompanyCardItem } from "@/app/components/card/CompanyCardItem"
+import { getPublicCompanies } from "@/lib/public-api";
 
-export const Section2 = () => {
-	const [companyList, setCompanyList] = useState<any[]>([]);
-	useEffect(() => {
-		fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/list?limitItems=9`)
-			.then(res => res.json())
-			.then(data => {
-				if(data.code == 'success'){
-					setCompanyList(data.companyList);
-				}
-			})
-	}, [])
+export const Section2 = async () => {
+	const { companies } = await getPublicCompanies(1, 9);
+
 	return (
 		<>
 			<div className="py-[60px]">
@@ -22,7 +13,7 @@ export const Section2 = () => {
           </h2>
           {/* List */}
           <div className="grid lg:grid-cols-3 grid-cols-2 sm:gap-x-[20px] gap-x-[10px] sm:gap-y-[20px] gap-y-[10px]">
-						{companyList.map((item) => (
+						{companies.map((item) => (
 							<CompanyCardItem key={item.id} item={item} />
 						))}
           </div>

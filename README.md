@@ -5,6 +5,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Create `.env.local` from `.env.example`. Set `NEXT_PUBLIC_SITE_URL` to the
+public frontend domain in production so canonical URLs, `robots.txt`, and the
+sitemap use the correct origin.
+
 First, run the development server:
 
 ```bash
