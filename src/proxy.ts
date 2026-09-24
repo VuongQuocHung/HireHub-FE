@@ -2,7 +2,9 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-// This function can be marked `async` if using `await` inside
+// Các request đăng nhập đi qua /api trên cùng domain frontend. Vì vậy cookie
+// HttpOnly do backend trả về sẽ được trình duyệt lưu cho domain frontend và
+// proxy của Next.js có thể đọc cookie ở đây.
 export function proxy(request: NextRequest) {
   const token = request.cookies.get('token')?.value;
   if (token) {

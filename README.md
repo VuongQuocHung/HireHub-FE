@@ -9,6 +9,21 @@ Create `.env.local` from `.env.example`. Set `NEXT_PUBLIC_SITE_URL` to the
 public frontend domain in production so canonical URLs, `robots.txt`, and the
 sitemap use the correct origin.
 
+The browser calls the API through `/api` on the same frontend domain. Next.js
+then proxies those requests to `API_INTERNAL_URL`. This lets the HttpOnly login
+cookie belong to the frontend domain instead of becoming a third-party cookie.
+
+Local environment example:
+
+```env
+NEXT_PUBLIC_API_URL=/api
+API_INTERNAL_URL=http://localhost:4000
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+On Vercel, set `API_INTERNAL_URL` to the public Render backend URL, for example
+`https://your-backend.onrender.com`.
+
 First, run the development server:
 
 ```bash

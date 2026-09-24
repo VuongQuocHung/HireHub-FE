@@ -62,7 +62,10 @@ type CompanyListResponse = {
 };
 
 function getApiBaseUrl(): string | null {
-  return process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? null;
+  // File này chỉ chạy ở server (xem import "server-only" ở đầu file), nên có
+  // thể gọi thẳng backend. Không dùng /api ở đây vì /api là URL tương đối dành
+  // cho trình duyệt và Node.js không thể fetch một URL tương đối.
+  return process.env.API_INTERNAL_URL?.replace(/\/$/, "") ?? null;
 }
 
 async function fetchApi<T>(path: string): Promise<T | null> {
