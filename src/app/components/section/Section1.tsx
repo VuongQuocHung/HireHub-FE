@@ -14,7 +14,9 @@ export const Section1 = () => {
     event.preventDefault();
     const city = event.target.city.value;
     const keyword = event.target.keyword.value;
-    router.push(`/search?city=${city}&keyword=${keyword}`);
+    // URLSearchParams encodes the values, so a keyword containing & # % does not break the query string.
+    const query = new URLSearchParams({ city, keyword });
+    router.push(`/search?${query.toString()}`);
   }
   return (
     <>

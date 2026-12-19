@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/useAuth";
+import { useEffect, useState } from "react";
 import Link from "next/link"
 import { FaAngleDown, FaAngleRight, FaBars } from "react-icons/fa6";
 export const HeaderMenu = (props: {
@@ -6,6 +7,18 @@ export const HeaderMenu = (props: {
 }) => {
   const { show_menu } = props;
   const { isLogin } = useAuth();
+  // Tên công ty lấy từ API để link luôn khớp với tên đã lưu trong database (backend lọc theo tên công ty).
+  const [topCompanyNameList, setTopCompanyNameList] = useState<string[]>([]);
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/company/list?limitItems=5&page=1`)
+      .then((response) => response.json())
+      .then((data) => {
+        if(data.code == 'success') {
+          setTopCompanyNameList(data.companyList.map((company: { companyName: string }) => company.companyName));
+        }
+      })
+      .catch(() => setTopCompanyNameList([]));
+  }, []);
   const menuList: any = [
     {
       name: "Việc làm IT",
@@ -75,23 +88,11 @@ export const HeaderMenu = (props: {
     {
       name: "Top Công Ty IT",
       link: "/company/list",
-      childrens: [
-        {
-          name: "FPT Software",
-          link: "/search?companyName=FPT Software",
-          childrens: []
-        },
-        {
-          name: "Techcombank",
-          link: "/search?companyName=Techcombank",
-          childrens: []
-        },
-        {
-          name: "MB Bank",
-          link: "/search?companyName=MB Bank",
-          childrens: []
-        },
-      ]
+      childrens: topCompanyNameList.map((companyName) => ({
+        name: companyName,
+        link: `/search?company=${encodeURIComponent(companyName)}`,
+        childrens: []
+      }))
     },
     {
       name: "Nhà Tuyển Dụng",
