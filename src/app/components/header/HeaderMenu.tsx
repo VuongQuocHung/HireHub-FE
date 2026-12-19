@@ -78,17 +78,17 @@ export const HeaderMenu = (props: {
       childrens: [
         {
           name: "FPT Software",
-          link: "/search?company=FPT Software",
+          link: "/search?companyName=FPT Software",
           childrens: []
         },
         {
           name: "Techcombank",
-          link: "/search?company=Techcombank",
+          link: "/search?companyName=Techcombank",
           childrens: []
         },
         {
           name: "MB Bank",
-          link: "/search?company=MB Bank",
+          link: "/search?companyName=MB Bank",
           childrens: []
         },
       ]
@@ -114,27 +114,27 @@ export const HeaderMenu = (props: {
   return (
     <>
       <nav className={"lg:block " + (show_menu ? "fixed top-0 left-0 w-[320px] h-full bg-[#000065] z-999" : "hidden")}>
-        
+
         {/* Thẻ Menu cấp 1 */}
         <ul className="flex gap-x-[30px] lg:flex-row flex-col lg:p-0 p-[10px]">
           {menuList.map((menu1: any, index1: number) => (
             // Thẻ li cấp 1
-            <li 
-              key={index1} 
+            <li
+              key={index1}
               className={
                 "lg:w-auto w-full lg:justify-start justify-between p-[10px]  items-center gap-x-[8px] relative group/sub-1 flex-wrap " +
                 (menu1.isLogin === undefined || menu1.isLogin === isLogin ? "inline-flex" : "hidden")
               }
             >
               <Link href={menu1.link} className="font-[600] text-[16px] text-white">
-               {menu1.name}
+                {menu1.name}
               </Link>
               {/* Thẻ li này có position là relative nên sẽ là mốc tọa độ tham chiếu cho thẻ có position absolute dưới đây */}
               {menu1.childrens.length > 0 && <>
-                <FaAngleDown className="text-[16px] text-white"/>
+                <FaAngleDown className="text-[16px] text-white" />
                 {/* Thẻ ul cấp 2 */}
                 <ul className="bg-[#000065] lg:absolute relative lg:top-full top-0 left-0 w-[280px] hidden group-hover/sub-1:block">
-                {/* Với màn lg (992px) thẻ ul cấp 2 absolute này sẽ tìm cha gần nhất có relative là thẻ li cấp 1 ở trên => ul nằm ngay dưới li với top-full và left-0 */}
+                  {/* Với màn lg (992px) thẻ ul cấp 2 absolute này sẽ tìm cha gần nhất có relative là thẻ li cấp 1 ở trên => ul nằm ngay dưới li với top-full và left-0 */}
 
                   {menu1.childrens.map((menu2: any, index2: number) => (
                     // Thẻ li cấp 2
@@ -144,7 +144,7 @@ export const HeaderMenu = (props: {
                       </Link>
 
                       {menu2.childrens.length > 0 && <>
-                        <FaAngleRight className="text-[16px] text-white"/>
+                        <FaAngleRight className="text-[16px] text-white" />
                         {/* Thẻ ul cấp 3 */}
                         <ul className="bg-red-700 lg:absolute relative top-0 lg:left-full left-0 lg:w-[280px] w-full hidden group-hover/sub-2:block">
                           {menu2.childrens.map((menu3: any, index3: number) => (
@@ -161,7 +161,7 @@ export const HeaderMenu = (props: {
                   ))}
                 </ul>
               </>}
-            </li> 
+            </li>
           ))}
         </ul>
       </nav>
